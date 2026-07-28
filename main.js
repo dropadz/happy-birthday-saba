@@ -260,3 +260,15 @@ function initNavDots() {
     if (section) io.observe(section);
   });
 }
+
+
+window.addEventListener("load", () => {
+    const audio = document.getElementById("bgMusic");
+    if (!audio) return;
+
+    audio.volume = 0.6;
+
+    audio.play().catch(() => {
+        console.log("Autoplay blocked by browser.");
+    });
+});
