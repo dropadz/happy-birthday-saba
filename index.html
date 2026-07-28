@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Happy Birthday, Saba</title>
+<meta name="description" content="A birthday celebration website made for Saba Mallick, by Soyeb Mallick.">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="favicon/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+</head>
+<body>
+
+<!-- ============================== LOADING SCREEN ============================== -->
+<div id="loader">
+  <div class="loader-heart">♥</div>
+  <div class="loader-text">preparing something for Saba…</div>
+  <div class="loader-bar"><div class="loader-bar-fill" id="loaderFill"></div></div>
+</div>
+
+<!-- ============================== AMBIENT BACKGROUND ============================== -->
+<div class="aurora"></div>
+<div class="float-layer" id="floatLayer"></div>
+<div class="mouse-glow" id="mouseGlow"></div>
+
+<!-- ============================== SIDE NAV DOTS ============================== -->
+<nav class="nav-dots" id="navDots"></nav>
+
+<!-- ============================== 1. HERO ============================== -->
+<section class="hero" id="hero">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">A little something for you</span>
+      <h1 class="hero-title">Happy Birthday<br><span class="typed" id="typedName"></span><span class="cursor-blink">|</span></h1>
+      <p class="hero-desc">One day a year isn't nearly enough to celebrate you, Saba — so I built you a whole website instead.</p>
+      <div style="display:flex; gap:14px; flex-wrap:wrap;">
+        <a href="#letter" class="btn btn-primary">Open Your Letter ✉</a>
+        <a href="#gallery" class="btn btn-glass">See Our Memories</a>
+      </div>
+
+      <div class="cake-scene">
+        <div class="cake" id="cake" title="Click to blow out the candles">
+          <div class="candle-row">
+            <div class="candle"><div class="flame"></div></div>
+            <div class="candle"><div class="flame"></div></div>
+            <div class="candle"><div class="flame"></div></div>
+          </div>
+          <div class="cake-tier top"><div class="cake-drip"></div></div>
+          <div class="cake-tier base"></div>
+          <div class="cake-plate"></div>
+        </div>
+      </div>
+      <div class="cake-hint" id="cakeHint">Tap the cake &amp; make a wish</div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-photo-wrap">
+        <img data-src="ASSET:hero" alt="A romantic photo" loading="eager">
+        <div class="hero-photo-caption">Saba &amp; Soyeb</div>
+      </div>
+      <div class="hero-cake-badge">
+        <span>🎂</span>
+        <small>Est. Forever</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint"><div class="line"></div>scroll</div>
+</section>
+
+<!-- ============================== 2. LOVE LETTER ============================== -->
+<section class="letter-section" id="letter">
+  <div class="section-head reveal">
+    <span class="eyebrow">For your eyes only</span>
+    <h2 class="section-title">A Letter For You</h2>
+    <p class="section-sub" style="margin:0 auto;">Tap the envelope to open it, Saba.</p>
+  </div>
+
+  <div class="envelope reveal" id="envelope">
+    <div class="envelope-letter-peek"><span>with all my love —</span></div>
+    <div class="envelope-body"></div>
+    <div class="envelope-flap"></div>
+    <div class="envelope-seal">S</div>
+  </div>
+  <div class="envelope-hint reveal">Tap to open</div>
+
+  <div class="letter-paper glass-card" id="letterPaper">
+    <p id="letterText"></p>
+  </div>
+</section>
+
+<!-- ============================== 3. TIMELINE ============================== -->
+<section id="timeline">
+  <div class="section-head reveal">
+    <span class="eyebrow">Our Story</span>
+    <h2 class="section-title">Our Beautiful Journey</h2>
+    <p class="section-sub" style="margin:0 auto;">Every chapter, however small, led us here.</p>
+  </div>
+  <div class="timeline" id="timelineList"></div>
+</section>
+
+<!-- ============================== 4. GALLERY ============================== -->
+<section id="gallery">
+  <div class="section-head reveal">
+    <span class="eyebrow">Frozen Moments</span>
+    <h2 class="section-title">Our Gallery</h2>
+    <p class="section-sub" style="margin:0 auto;">A few of the moments worth keeping forever.</p>
+  </div>
+  <div class="gallery-grid" id="galleryGrid"></div>
+</section>
+
+<div class="lightbox" id="lightbox">
+  <span class="lightbox-close" id="lightboxClose">&times;</span>
+  <img id="lightboxImg" src="" alt="Enlarged memory">
+</div>
+
+<!-- ============================== 5. MUSIC PLAYER ============================== -->
+<section id="music">
+  <div class="section-head reveal">
+    <span class="eyebrow">Set The Mood</span>
+    <h2 class="section-title">Our Song</h2>
+  </div>
+  <div class="player-card glass-card reveal">
+    <div class="vinyl" id="vinyl"></div>
+    <div class="player-info">
+      <h4 id="songTitleEl">Our Song</h4>
+      <p id="songArtistEl">For Saba</p>
+      <div class="waveform" id="waveform"></div>
+      <div class="player-controls">
+        <button class="player-btn" id="playBtn"><img src="assets/icons/play.svg" alt="" id="playIcon" width="16" height="16"></button>
+        <span class="player-note" id="playerNote">This is a silent placeholder — replace song.mp3 with your song</span>
+      </div>
+    </div>
+  </div>
+  <audio id="audio" preload="none"></audio>
+</section>
+
+<!-- ============================== 6. 20 REASONS ============================== -->
+<section id="reasons">
+  <div class="section-head reveal">
+    <span class="eyebrow">In No Particular Order</span>
+    <h2 class="section-title">20 Reasons I Love You</h2>
+  </div>
+  <div class="reasons-grid" id="reasonsGrid"></div>
+</section>
+
+<!-- ============================== 7. QUIZ ============================== -->
+<section id="quiz">
+  <div class="section-head reveal">
+    <span class="eyebrow">Just For Fun</span>
+    <h2 class="section-title">How Well Do You Know Us?</h2>
+  </div>
+  <div class="quiz-card glass-card reveal">
+    <div class="quiz-progress" id="quizProgress"></div>
+    <div id="quizBody">
+      <p class="quiz-question" id="quizQuestion"></p>
+      <div class="quiz-options" id="quizOptions"></div>
+      <p class="quiz-fun" id="quizFun"></p>
+    </div>
+    <div class="quiz-result" id="quizResult">
+      <h3>Perfect Score 💗</h3>
+      <p>Some things you just know by heart.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 8. FINAL SURPRISE ============================== -->
+<section class="finale" id="finale">
+  <canvas id="finale-canvas"></canvas>
+  <span class="eyebrow reveal">Happy Birthday</span>
+  <h2 class="finale-title reveal" id="finaleTitle"></h2>
+  <p class="finale-body reveal" id="finaleBody"></p>
+  <button class="btn btn-primary finale-btn reveal" id="celebrateBtn">Celebrate 🎉</button>
+  <p class="finale-sign reveal" id="finaleSign" style="margin-top:26px;"></p>
+</section>
+
+<footer>Made with ♥ by Soyeb, for Saba — 2026</footer>
+
+<script src="config.js"></script>
+<script src="poem.js"></script>
+<script src="animations.js"></script>
+<script src="quiz.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
