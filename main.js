@@ -164,6 +164,21 @@ function initMusicPlayer() {
 
   audio.src = SITE.songFile;
   let playing = false;
+   // Auto play after first user interaction
+document.addEventListener(
+  "click",
+  () => {
+    if (!playing) {
+      audio.play().then(() => {
+        playing = true;
+        playIcon.src = "assets/icons/pause.svg";
+        vinyl.classList.add("playing");
+        note.textContent = "Now Playing";
+      });
+    }
+  },
+  { once: true }
+);
 
   playBtn.addEventListener('click', () => {
     if (!playing) {
@@ -260,15 +275,3 @@ function initNavDots() {
     if (section) io.observe(section);
   });
 }
-
-
-window.addEventListener("load", () => {
-    const audio = document.getElementById("bgMusic");
-    if (!audio) return;
-
-    audio.volume = 0.6;
-
-    audio.play().catch(() => {
-        console.log("Autoplay blocked by browser.");
-    });
-});
